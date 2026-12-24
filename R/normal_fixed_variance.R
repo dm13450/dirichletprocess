@@ -26,7 +26,7 @@ PriorDraw.normalFixedVariance <- function(mdObj, n = 1) {
 
   priorParameters <- mdObj$priorParameters
 
-  mu <- rnorm(n, priorParameters[1], mdObj$sigma)
+  mu <- rnorm(n, priorParameters[1], priorParameters[2])
   theta <- list(array(mu, dim = c(1, 1, n)))
   return(theta)
 }
