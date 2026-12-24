@@ -28,6 +28,14 @@ test_that("Prior", {
   expect_length(res, 1)
 })
 
+test_that("Prior Draw uses the prior standard deviation", {
+  set.seed(1)
+  md <- GaussianFixedVarianceMixtureCreate(c(0, 3), 0.5)
+  draws <- PriorDraw(md, 1e4)[[1]]
+
+  expect_equal(sd(draws), 3, tolerance = 0.03)
+})
+
 test_that("Predictive", {
   res <- Predictive(test_mdobj, 1:10)
   expect_length(res, 10)
