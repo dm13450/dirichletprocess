@@ -58,7 +58,7 @@ PosteriorDraw.normalFixedVariance <- function(mdObj, x, n = 1, ...) {
 
   mu <- rnorm(n,
               posteriorParameters[1],
-              posteriorParameters[2])
+              sqrt(posteriorParameters[2]))
   theta <- list(array(mu, dim = c(1, 1, n)))
   return(theta)
 }
