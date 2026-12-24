@@ -70,15 +70,8 @@ Predictive.normalFixedVariance <- function(mdObj, x) {
   sigma0 <- priorParameters[[2]]
   sigma <- mdObj$sigma
 
-  predictiveArray <- numeric(length(x))
-
-  for (i in seq_along(x)) {
-
-    posteriorParameters <- PosteriorParameters(mdObj, x[i])
-
-    predictiveArray[i] <- dnorm(x[i],
-                                posteriorParameters[1],
-                                sigma0^2 + sigma^2)
-  }
+  predictiveArray <- dnorm(as.numeric(x),
+                           priorParameters[[1]],
+                           sqrt(sigma0^2 + sigma^2))
   return(predictiveArray)
 }
