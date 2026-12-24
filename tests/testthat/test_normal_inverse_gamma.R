@@ -34,6 +34,14 @@ test_that("Normal Posterior Draw", {
 
 })
 
+test_that("Normal Predictive equals the Student t prior predictive", {
+  md <- GaussianMixtureCreate(c(0, 1, 1, 1))
+  x <- c(-1, 0, 2.5)
+
+  # Murphy (2007), eq. 100: t with 2 * alpha0 degrees of freedom
+  expect_equal(Predictive(md, x), dt(x / sqrt(2), df = 2) / sqrt(2))
+})
+
 test_that("Normal Predictive", {
 
 

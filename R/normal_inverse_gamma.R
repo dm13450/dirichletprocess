@@ -83,7 +83,7 @@ Predictive.normal <- function(mdObj, x) {
 
     predictiveArray[i] <- (gamma(PosteriorParameters_calc[3])/gamma(priorParameters[3])) *
       ((priorParameters[4]^(priorParameters[3]))/PosteriorParameters_calc[4]^PosteriorParameters_calc[3]) *
-      sqrt(priorParameters[2]/PosteriorParameters_calc[2])
+      sqrt(priorParameters[2]/PosteriorParameters_calc[2]) / sqrt(2 * pi)
   }
   return(predictiveArray)
 }
