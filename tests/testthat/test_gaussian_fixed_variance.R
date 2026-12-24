@@ -32,3 +32,10 @@ test_that("Predictive", {
   res <- Predictive(test_mdobj, 1:10)
   expect_length(res, 10)
 })
+
+test_that("Predictive is the prior predictive density", {
+  md <- GaussianFixedVarianceMixtureCreate(c(1, 3), 0.5)
+  x <- c(-1, 0, 2.5)
+
+  expect_equal(Predictive(md, x), dnorm(x, 1, sqrt(3^2 + 0.5^2)))
+})
