@@ -13,12 +13,14 @@ LikelihoodDP <- function(dpobj){
                             function(i) Likelihood(dpobj$mixingDistribution, dpobj$data[i, ,drop=FALSE], clusters_parameters),
                             numeric(dpobj$numberClusters))
 
-  dim(likelihoodValues) <- c(nrow(dpobj$data), dpobj$numberClusters)
+  likelihoodValues <- matrix(likelihoodValues,
+                             nrow = nrow(dpobj$data),
+                             ncol = dpobj$numberClusters,
+                             byrow = TRUE)
 
   weight <- dpobj$pointsPerCluster / dpobj$n
 
-
-  likelihoodValues <- as.matrix(likelihoodValues) %*% weight
+  likelihoodValues <- likelihoodValues %*% weight
 
   return(likelihoodValues)
 }
