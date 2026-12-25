@@ -35,11 +35,11 @@ GlobalParameterUpdate.hierarchical <- function(dpobjlist) {
       localInd <- true_cluster_labels(localInd, dpobjlist)
       if(length(localInd) != 0){
         localIndex[k] <- localInd
-        pts[[k]] <- dpobjlist$indDP[[k]]$data[dpobjlist$indDP[[k]]$clusterLabels %in% localIndex[k],]
+        pts[[k]] <- dpobjlist$indDP[[k]]$data[dpobjlist$indDP[[k]]$clusterLabels %in% localIndex[k], , drop = FALSE]
       }
     }
 
-    total_pts <- matrix(unlist(pts),  ncol=ncol(dpobjlist$indDP[[1]]$data), byrow = TRUE)
+    total_pts <- do.call(rbind, pts)
 
     #start_pos <- vector("list", length(theta_k))
     #for (k in seq_along(start_pos)) {

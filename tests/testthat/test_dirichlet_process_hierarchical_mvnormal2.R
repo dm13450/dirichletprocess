@@ -12,3 +12,15 @@ test_that("",{
   expect_s3_class(dp, c("list", "dirichletprocess", "hierarchical"))
   
 })
+test_that("Global parameter update keeps the data dimensions", {
+
+  set.seed(1)
+  group <- function() mvtnorm::rmvnorm(100, c(5, -5), diag(2))
+  dp <- DirichletProcessHierarchicalMvnormal2(list(group(), group()))
+  dp <- Fit(dp, 20, progressBar = FALSE)
+
+  for (ind in dp$indDP) {
+    k <- which.max(ind$pointsPerCluster)
+    expect_equal(ind$clusterParameters[[1]][, , k], c(5, -5), tolerance = 0.1)
+  }
+})

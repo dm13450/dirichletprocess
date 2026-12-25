@@ -3,6 +3,8 @@
 * Updated GitHub Actions
 * Fixed ggplot deprecation
 * Added some missing tests
+* Fixed the hierarchical multivariate normal model mixing up the dimensions of
+  the data when updating the global parameters.
 
 # dirichletprocess 0.4.2
 
