@@ -106,8 +106,8 @@ Predictive.mvnormal <- function(mdObj, x) {
     pred[i] <- pred[i] * (det(priorParameters$Lambda)^(priorParameters$nu/2))/(det(post_params$t_n)^(post_params$nu_n/2))
 
     if (pred[i] > 0) {
-      gamma_contrib <- prod(vapply(seq_along(d),
-                            function(j) gamma(priorParameters$nu/2 + nrow(x[i,,drop=FALSE])/2 + (1 - j)/2), numeric(1)))/prod(vapply(seq_along(d),
+      gamma_contrib <- prod(vapply(seq_len(d),
+                            function(j) gamma(priorParameters$nu/2 + nrow(x[i,,drop=FALSE])/2 + (1 - j)/2), numeric(1)))/prod(vapply(seq_len(d),
                             function(j) gamma(priorParameters$nu/2 + (1 - j)/2), numeric(1)))
       pred[i] <- pred[i] * gamma_contrib
     }
