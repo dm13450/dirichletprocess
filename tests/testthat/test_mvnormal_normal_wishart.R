@@ -99,6 +99,33 @@ test_that("Multivariate Normal Predictive", {
 
 })
 
+test_that("Multivariate Normal Predictive matches multivariate Student-t for d > 1", {
+
+  expect_predictive_matches_dmvt <- function(prior, x) {
+    mdobj <- MvnormalCreate(prior)
+    df <- prior$nu - ncol(x) + 1
+    scale <- ((prior$kappa0 + 1) / (prior$kappa0 * df)) * prior$Lambda
+    expected <- mvtnorm::dmvt(x, delta = prior$mu0, sigma = scale, df = df, log = FALSE)
+    expect_equal(Predictive(mdobj, x), expected)
+  }
+
+  expect_predictive_matches_dmvt(
+    list(mu0 = c(0, 0), Lambda = diag(2), kappa0 = 1, nu = 2),
+    matrix(c(0, 0, 1, -1), nrow = 2, byrow = TRUE)
+  )
+
+  expect_predictive_matches_dmvt(
+    list(
+      mu0 = c(1, -2, 0.5),
+      Lambda = matrix(c(2, 0.5, -0.2, 0.5, 1.5, 0.3, -0.2, 0.3, 1.2), nrow = 3),
+      kappa0 = 2.5,
+      nu = 5
+    ),
+    matrix(c(0, 0, 0, 1.2, -0.5, 2.1), nrow = 2, byrow = TRUE)
+  )
+
+})
+
 test_that("Multivariate Normal Dirichlet Create and Initialise", {
 
   test_data <- mvtnorm::rmvnorm(10, c(0,0), diag(2))
